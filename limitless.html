@@ -213,6 +213,16 @@
     .lab-footer-links { display: flex; align-items: center; gap: 9px; }
     .lab-footer-links a { width: 27px; height: 27px; border-radius: 50%; border: 1px solid rgba(186,147,69,.8); color: #d9b462; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; font-size: .68rem; background: rgba(186,147,69,.12); }
     @media(max-width: 620px){ .lab-footer { flex-direction: column; align-items: flex-start; } }
+      @media (min-width: 769px) {
+      main {
+        width: min(1060px, calc(100% - 230px));
+        margin-left: max(190px, calc((100% - 1060px) / 2));
+        margin-right: auto;
+      }
+    }
+    @media (max-width: 768px) {
+      main { padding-top: 110px; }
+    }
   </style>
 </head>
 <body>
