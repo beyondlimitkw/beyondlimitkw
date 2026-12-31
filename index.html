@@ -221,8 +221,8 @@
       text-decoration: none;
       font-size: .85rem;
       white-space: nowrap;
-      opacity: 0;
-      animation: leasingReveal .8s ease 4.6s forwards;
+      opacity: 1;
+      animation: leasingReveal 4.6s linear forwards;
       transition: background .2s, border-color .2s;
     }
     .leasing-cta:hover, .leasing-cta:focus-visible {
@@ -230,9 +230,12 @@
       border-color: #ba9345;
     }
     .leasing-cta:focus-visible { opacity: 1; outline: 2px solid #ba9345; outline-offset: 4px; }
-    @keyframes leasingReveal { to { opacity: 1; } }
+    @keyframes leasingReveal {
+      0%, 82% { background: transparent; color: #ba9345; }
+      86%, 100% { background: #ba9345; color: #242226; }
+    }
     @media (prefers-reduced-motion: reduce) {
-      .leasing-cta { animation: none; opacity: 1; }
+      .leasing-cta { animation: none; opacity: 1; background: #ba9345; color: #242226; }
     }
   </style>
 </head>
