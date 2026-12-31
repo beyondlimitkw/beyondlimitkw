@@ -79,9 +79,13 @@
     left: 50%;
     transform: translateX(-50%);
     flex-direction: row;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    width: calc(100% - 24px);
+    box-sizing: border-box;
+    justify-content: center;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
+    font-size: .65rem;
     background: rgba(0, 0, 0, 0.35);
     padding: 8px 14px;
     border-radius: 999px;
