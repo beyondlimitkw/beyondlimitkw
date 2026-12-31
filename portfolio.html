@@ -10,18 +10,32 @@
     -->
     <script>
         const availableUnits = {
-            "Clover Tower": null,
-            "Villa 41": null,
-            "Al Rai 1": null
+            "Clover Tower": 1,
+            "Villa 41": 1,
+            "Al Rai 1": 0
         };
 
         document.addEventListener("DOMContentLoaded", () => {
+            const available = document.getElementById("available-grid");
+            const other = document.getElementById("other-grid");
             document.querySelectorAll("[data-availability]").forEach(element => {
                 const count = availableUnits[element.dataset.availability];
-                element.textContent = Number.isInteger(count) && count >= 0
-                    ? `Available units: ${count}`
-                    : "Availability on request";
+                const card = element.closest(".property");
+                const vacant = Number.isInteger(count) && count > 0;
+                element.textContent = vacant ? `Available units: ${count}`
+                    : count === 0 ? "Currently unavailable" : "Availability on request";
+                (vacant ? available : other).append(card);
+                if (vacant) {
+                    const link = document.createElement("a");
+                    link.className = "leasing-link";
+                    link.href = "contact.html";
+                    link.textContent = "Inquire about available units";
+                    element.after(link);
+                }
             });
+            document.getElementById("empty-available").hidden = available.children.length > 0;
+            document.getElementById("other-properties").hidden = other.children.length === 0;
+        });
         });
     </script>
 
@@ -168,6 +182,19 @@
             margin: 5px 0
         }
 
+        #available-units, #other-properties {
+            margin-bottom: 36px;
+            scroll-margin-top: 110px;
+        }
+        #other-properties > p { margin-bottom: 16px; }
+        .leasing-link {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 8px 14px;
+            border: 1px solid #d9b462;
+            border-radius: 6px;
+            text-decoration: none;
+        }
         .availability {
             margin-top: 12px;
             color: #d9b462;
@@ -234,7 +261,15 @@
             <h1>Spaces we <span>care for.</span></h1>
             <p>A collection of properties under our management, each with its own character and purpose.</p>
         </header>
-        <section class="grid" aria-label="Managed properties">
+        <section id="available-units" aria-labelledby="available-heading">
+            <h2 id="available-heading">Available Units</h2>
+            <p id="empty-available" hidden>No confirmed available units at the moment. <a href="contact.html">Contact us</a> for updates.</p>
+            <div class="grid" id="available-grid"></div>
+        </section>
+        <section id="other-properties" aria-labelledby="other-heading">
+            <h2 id="other-heading">Explore Other Properties</h2>
+            <p>Currently unavailable or availability on request.</p>
+            <div class="grid" id="other-grid">
             <article class="property">
                 <div class="photo"><svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                         <rect width="640" height="300" fill="#81705e" />
@@ -295,6 +330,7 @@
                     <p class="availability" data-availability="Al Rai 1">Availability on request</p>
                 </div>
             </article>
+            </div>
         </section>
         <footer>Beyond Limit · Managing Properties, Maximizing Value · <a href="contact.html">Get in touch</a></footer>
     </main>
