@@ -123,6 +123,14 @@
 
         
 
+        .featured-property {
+            grid-column: 1/-1;
+        }
+
+        .featured-property .photo {
+            aspect-ratio: 16/10;
+        }
+
         .photo {
             position: relative;
             aspect-ratio: 4/3;
@@ -284,6 +292,10 @@
                 grid-template-columns: 1fr
             }
 
+            .featured-property .photo {
+                aspect-ratio: 4/3;
+            }
+
             
         }
     </style>
@@ -306,7 +318,7 @@
             <h2 id="available-heading">Our Properties</h2>
             <p id="empty-available" hidden>No confirmed available units at the moment. <a href="contact.html">Contact us</a> for updates.</p>
             <div class="grid" id="available-grid">
-            <article class="property">
+            <article class="property featured-property">
                 <div class="photo"><img src="assets/images/portfolio/clover-tower.jpg" alt="Clover Tower" decoding="async"></div>
                 <div class="info"><span class="num">01</span>
                     <div class="type">Medical & commercial</div>
