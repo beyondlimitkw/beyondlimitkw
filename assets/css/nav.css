@@ -99,3 +99,15 @@
 @media (hover: hover) and (pointer: fine) {
   .side-nav a:hover { color: #fff; transform: translateX(2px); }
 }
+
+/* Brief feedback when a navigation item becomes active. */
+.side-nav a.active::after {
+  animation: nav-dot-flicker 480ms ease-out both;
+}
+@keyframes nav-dot-flicker {
+  0%, 45% { opacity: 0.25; }
+  25%, 70%, 100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-nav a.active::after { animation: none; }
+}
