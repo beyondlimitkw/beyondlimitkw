@@ -100,20 +100,4 @@
   .side-nav a:hover { color: #fff; transform: translateX(2px); }
 }
 
-/* Brief feedback when a navigation item becomes active. */
-.side-nav a.active::after {
-  animation: nav-dot-flicker 1100ms steps(1, end) both;
-}
-@keyframes nav-dot-flicker {
-  0% { opacity: 0.15; }
-  9% { opacity: 1; }
-  17% { opacity: 0.3; }
-  23% { opacity: 1; }
-  48% { opacity: 0.12; }
-  54% { opacity: 0.8; }
-  59% { opacity: 0.35; }
-  65%, 100% { opacity: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .side-nav a.active::after { animation: none; }
-}
+.side-nav a.active::after { opacity: var(--nav-dot-opacity, 1); }
