@@ -2,6 +2,24 @@
 <html lang="en">
 
 <head>
+    <!-- EDIT PROPERTY AVAILABILITY HERE: replace null with a number (0 means no units). -->
+    <script>
+        const availableUnits = {
+            "Clover Tower": null,
+            "Villa 41": null,
+            "Al Rai 1": null
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll("[data-availability]").forEach(element => {
+                const count = availableUnits[element.dataset.availability];
+                element.textContent = Number.isInteger(count) && count >= 0
+                    ? `Available units: ${count}`
+                    : "Availability on request";
+            });
+        });
+    </script>
+
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Our Portfolio | Beyond Limit | محفظة العقارات</title>
@@ -145,6 +163,12 @@
             margin: 5px 0
         }
 
+        .availability {
+            margin-top: 12px;
+            color: #d9b462;
+            font-size: .85rem;
+        }
+
         .num {
             float: right;
             color: #c4aa85;
@@ -227,6 +251,7 @@
                     <div class="type">Medical & commercial</div>
                     <h2>Clover Tower</h2>
                     <p>Jabriya</p>
+                    <p class="availability" data-availability="Clover Tower">Availability on request</p>
                 </div>
             </article>
             <article class="property">
@@ -243,6 +268,7 @@
                     <div class="type">Residential property</div>
                     <h2>Villa 41</h2>
                     <p>Residential</p>
+                    <p class="availability" data-availability="Villa 41">Availability on request</p>
                 </div>
             </article>
             <article class="property">
@@ -261,6 +287,7 @@
                     <div class="type">Commercial property</div>
                     <h2>Al Rai 1</h2>
                     <p>Al Rai</p>
+                    <p class="availability" data-availability="Al Rai 1">Availability on request</p>
                 </div>
             </article>
         </section>
