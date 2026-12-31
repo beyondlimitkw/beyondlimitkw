@@ -347,6 +347,22 @@
       outline: 2px solid #f7df9b;
       outline-offset: 3px;
     }
+    /* Reserve space for the fixed desktop navigation. */
+    @media (min-width: 769px) {
+      main {
+        width: min(1060px, calc(100% - 238px));
+        margin-left: max(210px, calc((100% - 1060px) / 2));
+        margin-right: auto;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+    }
+    @media (min-width: 769px) and (max-width: 960px) {
+      .hero { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 768px) {
+      main { padding-top: 110px; grid-template-columns: minmax(0, 1fr); }
+    }
 </style>
 </head>
 <body>
