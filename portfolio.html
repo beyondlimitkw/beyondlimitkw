@@ -211,13 +211,63 @@
             font-size: .8rem
         }
 
-        footer {
-            margin-top: 42px;
-            border-top: 1px solid #62564a;
-            padding-top: 18px;
-            color: #c7beb2;
-            font-size: .8rem
-        }
+    footer {
+      width: 100%;
+      padding: 20px 32px 24px;
+      background: transparent;
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      box-sizing: border-box;
+    }
+    .footer-main {
+      text-align: right;
+      font-size: 0.82rem;
+      color: #e0e0e0;
+    }
+    .footer-main > span:not(.copyright-years) {
+      display: block;
+      margin-top: 4px;
+      color: #ba9345;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .footer-social {
+      margin-top: 8px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .footer-social a {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(186,147,69,0.85);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      text-decoration: none;
+      color: #ba9345;
+      background: rgba(0, 0, 0, 0.15);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .footer-social a:hover {
+      background: rgba(186,147,69,0.2);
+
+      transform: translateY(-1px);
+    }
+    .footer-social a:active {
+      transform: translateY(0);
+
+    }
+@media(max-width:768px){      footer {
+        padding: 18px 20px 22px;
+      }
+      .footer-main {
+        font-size: 0.78rem;
+      }}
 
         a {
             color: #e2c58a
@@ -366,7 +416,16 @@
             </article>
             </div>
         </section>
-        <footer>Beyond Limit · Managing Properties, Maximizing Value · <a href="contact.html">Get in touch</a></footer>
+        <footer>
+    <div class="footer-main">
+        &copy; <span class="copyright-years">2025&ndash;2026</span> Beyond Limit
+      <span>Managing Properties, Maximizing Value</span>
+      <div class="footer-social">
+        <a href="https://instagram.com/beyondlimitkw" target="_blank" rel="noopener" aria-label="Beyond Limit Instagram">IG</a>
+        <a href="https://wa.me/96599818992" target="_blank" rel="noopener" aria-label="WhatsApp Beyond Limit">WA</a>
+      </div>
+    </div>
+  </footer>
     </main>
 </body>
 
