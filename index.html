@@ -404,6 +404,37 @@
       el.textContent = year > 2025 ? '2025–' + year : '2025';
     });
   </script>
+<script>
+(() => {
+  const nav = document.querySelector('.side-nav');
+  if (!nav || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const timers = new Map();
+  function flicker(link) {
+    clearTimeout(timers.get(link));
+    link.style.removeProperty('--nav-dot-opacity');
+    if (!link.classList.contains('active')) return;
+    let remaining = 2 + Math.floor(Math.random() * 4);
+    function dip() {
+      if (!link.classList.contains('active')) return;
+      link.style.setProperty('--nav-dot-opacity', (0.12 + Math.random() * 0.55).toFixed(2));
+      timers.set(link, setTimeout(() => {
+        link.style.removeProperty('--nav-dot-opacity');
+        if (--remaining > 0) timers.set(link, setTimeout(dip, 55 + Math.random() * 190));
+      }, 35 + Math.random() * 65));
+    }
+    dip();
+  }
+  const states = new Map();
+  function sync() {
+    nav.querySelectorAll('a').forEach(link => {
+      const active = link.classList.contains('active');
+      if (states.get(link) !== active) { states.set(link, active); flicker(link); }
+    });
+  }
+  new MutationObserver(sync).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+  sync();
+})();
+</script>
 </body>
 </html>
 
