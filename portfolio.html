@@ -43,6 +43,12 @@
                     - availableUnits[a.querySelector("[data-availability]").dataset.availability]);
             ranked.reverse().forEach(card => available.prepend(card));
             ranked.reverse();
+            // Confirmed unavailable properties follow those with unconfirmed availability.
+            Array.from(available.querySelectorAll(".property")).forEach(card => {
+                if (availableUnits[card.querySelector("[data-availability]").dataset.availability] === 0) {
+                    available.append(card);
+                }
+            });
 
             document.getElementById("empty-available").hidden = available.querySelector("[data-vacant]") !== null;
 
