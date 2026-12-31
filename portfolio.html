@@ -38,6 +38,12 @@
                     element.after(link);
                 }
             });
+            const ranked = Array.from(available.querySelectorAll(".property[data-vacant]"))
+                .sort((a, b) => availableUnits[b.querySelector("[data-availability]").dataset.availability]
+                    - availableUnits[a.querySelector("[data-availability]").dataset.availability]);
+            ranked.reverse().forEach(card => available.prepend(card));
+            ranked.reverse();
+            if (ranked.length) ranked[0].classList.add("featured-property");
             document.getElementById("empty-available").hidden = available.querySelector("[data-vacant]") !== null;
 
         });
@@ -318,7 +324,7 @@
             <h2 id="available-heading">Our Properties</h2>
             <p id="empty-available" hidden>No confirmed available units at the moment. <a href="contact.html">Contact us</a> for updates.</p>
             <div class="grid" id="available-grid">
-            <article class="property featured-property">
+            <article class="property">
                 <div class="photo"><img src="assets/images/portfolio/clover-tower.jpg" alt="Clover Tower" decoding="async"></div>
                 <div class="info"><span class="num">01</span>
                     <div class="type">Medical & commercial</div>
