@@ -59,6 +59,7 @@
 
     /* Hero */
     .hero {
+      position: relative;
       flex-direction: column;
       text-align: center;
     }
@@ -208,14 +209,30 @@
       }
     }
       .leasing-cta {
-      display: inline-block;
-      margin-top: 24px;
-      padding: 12px 24px;
-      background: #ba9345;
-      color: #242226;
+      position: absolute;
+      bottom: 12%;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 9px 18px;
+      border: 1px solid rgba(186, 147, 69, .55);
+      color: #ba9345;
+      background: transparent;
       border-radius: 6px;
       text-decoration: none;
-      font-weight: 600;
+      font-size: .85rem;
+      white-space: nowrap;
+      opacity: 0;
+      animation: leasingReveal .8s ease 4.6s forwards;
+      transition: background .2s, border-color .2s;
+    }
+    .leasing-cta:hover, .leasing-cta:focus-visible {
+      background: rgba(186, 147, 69, .12);
+      border-color: #ba9345;
+    }
+    .leasing-cta:focus-visible { opacity: 1; outline: 2px solid #ba9345; outline-offset: 4px; }
+    @keyframes leasingReveal { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .leasing-cta { animation: none; opacity: 1; }
     }
   </style>
 </head>
