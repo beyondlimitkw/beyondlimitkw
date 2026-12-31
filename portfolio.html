@@ -17,14 +17,16 @@
 
         document.addEventListener("DOMContentLoaded", () => {
             const available = document.getElementById("available-grid");
-            const other = document.getElementById("other-grid");
+
             document.querySelectorAll("[data-availability]").forEach(element => {
                 const count = availableUnits[element.dataset.availability];
                 const card = element.closest(".property");
                 const vacant = Number.isInteger(count) && count > 0;
                 element.textContent = vacant ? `Available units: ${count}`
                     : count === 0 ? "Currently unavailable" : "Availability on request";
-                (vacant ? available : other).append(card);
+                if (vacant) available.insertBefore(card, available.querySelector(".property:not([data-vacant])"));
+                else available.append(card);
+                if (vacant) card.dataset.vacant = "true";
                 if (vacant) {
                     const link = document.createElement("a");
                     link.className = "leasing-link";
@@ -33,8 +35,8 @@
                     element.after(link);
                 }
             });
-            document.getElementById("empty-available").hidden = available.children.length > 0;
-            document.getElementById("other-properties").hidden = other.children.length === 0;
+            document.getElementById("empty-available").hidden = available.querySelector("[data-vacant]") !== null;
+
         });
     </script>
 
@@ -261,14 +263,9 @@
             <p>A collection of properties under our management, each with its own character and purpose.</p>
         </header>
         <section id="available-units" aria-labelledby="available-heading">
-            <h2 id="available-heading">Available Units</h2>
+            <h2 id="available-heading">Our Properties</h2>
             <p id="empty-available" hidden>No confirmed available units at the moment. <a href="contact.html">Contact us</a> for updates.</p>
-            <div class="grid" id="available-grid"></div>
-        </section>
-        <section id="other-properties" aria-labelledby="other-heading">
-            <h2 id="other-heading">Explore Other Properties</h2>
-            <p>Currently unavailable or availability on request.</p>
-            <div class="grid" id="other-grid">
+            <div class="grid" id="available-grid">
             <article class="property">
                 <div class="photo"><svg viewBox="0 0 640 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                         <rect width="640" height="300" fill="#81705e" />
