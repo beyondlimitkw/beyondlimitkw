@@ -62,13 +62,11 @@
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.side-nav a:hover,
 .side-nav a.active {
   color: #fff;
   transform: translateX(2px);
 }
 
-.side-nav a:hover::after,
 .side-nav a.active::after {
   background: #ba9345;
 }
@@ -96,4 +94,8 @@
   .side-nav-brand {
     display: none;
   }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .side-nav a:hover { color: #fff; transform: translateX(2px); }
 }
