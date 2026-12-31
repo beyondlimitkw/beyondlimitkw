@@ -43,7 +43,7 @@
                     - availableUnits[a.querySelector("[data-availability]").dataset.availability]);
             ranked.reverse().forEach(card => available.prepend(card));
             ranked.reverse();
-            if (ranked.length) ranked[0].classList.add("featured-property");
+
             document.getElementById("empty-available").hidden = available.querySelector("[data-vacant]") !== null;
 
         });
@@ -129,13 +129,9 @@
 
         
 
-        .featured-property {
-            grid-column: 1/-1;
-        }
+        
 
-        .featured-property .photo {
-            aspect-ratio: 16/10;
-        }
+        
 
         .photo {
             position: relative;
@@ -298,9 +294,7 @@
                 grid-template-columns: 1fr
             }
 
-            .featured-property .photo {
-                aspect-ratio: 4/3;
-            }
+            
 
             
         }
