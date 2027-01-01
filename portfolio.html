@@ -2,69 +2,18 @@
 <html lang="en">
 
 <head>
-    <!--
-        EDIT PROPERTY AVAILABILITY HERE
-        Positive integer = number of available units (e.g. 1 or 2).
-        0 = no units available.
-        null = availability unknown or on request.
-    -->
-    <script>
-        const availableUnits = {
-            "Clover Tower": 1,
-            "Al Jabriya 41": 1,
-            "Al Rai 1": 0,
-            "Hawalli 9": null,
-            "Al Jabriya 157": null,
-            "Al Jabriya 159": null
-        };
 
-        document.addEventListener("DOMContentLoaded", () => {
-            const available = document.getElementById("available-grid");
-
-            document.querySelectorAll("[data-availability]").forEach(element => {
-                const count = availableUnits[element.dataset.availability];
-                const card = element.closest(".property");
-                const vacant = Number.isInteger(count) && count > 0;
-                element.textContent = vacant ? `Available units: ${count}`
-                    : count === 0 ? "Currently unavailable" : "Availability on request";
-                if (vacant) available.insertBefore(card, available.querySelector(".property:not([data-vacant])"));
-                else available.append(card);
-                if (vacant) card.dataset.vacant = "true";
-                if (vacant) {
-                    const link = document.createElement("a");
-                    link.className = "leasing-link";
-                    link.href = "contact.html";
-                    link.textContent = "Inquire about available units";
-                    element.after(link);
-                }
-            });
-            const ranked = Array.from(available.querySelectorAll(".property[data-vacant]"))
-                .sort((a, b) => availableUnits[b.querySelector("[data-availability]").dataset.availability]
-                    - availableUnits[a.querySelector("[data-availability]").dataset.availability]);
-            ranked.reverse().forEach(card => available.prepend(card));
-            ranked.reverse();
-            // Confirmed unavailable properties follow those with unconfirmed availability.
-            Array.from(available.querySelectorAll(".property")).forEach(card => {
-                if (availableUnits[card.querySelector("[data-availability]").dataset.availability] === 0) {
-                    available.append(card);
-                }
-            });
-
-            document.getElementById("empty-available").hidden = available.querySelector("[data-vacant]") !== null;
-
-        });
-    </script>
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Our Portfolio | Beyond Limit | محفظة العقارات</title>
+    <title>Available Units | Beyond Limit</title>
     <meta name="description"
-        content="Explore properties managed by Beyond Limit in Kuwait. تعرف على العقارات التي تديرها بيوند ليمت في الكويت.">
+        content="Explore available residential and clinic spaces in Kuwait.">
     <link rel="canonical" href="https://beyondlimitkw.com/portfolio.html">
     <meta name="theme-color" content="#2f2d31">
-    <meta property="og:title" content="Our Portfolio | Beyond Limit | محفظة العقارات">
+    <meta property="og:title" content="Available Units | Beyond Limit">
     <meta property="og:description"
-        content="Properties managed by Beyond Limit in Kuwait. العقارات التي تديرها بيوند ليمت في الكويت.">
+        content="Available residential and clinic spaces in Kuwait.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://beyondlimitkw.com/portfolio.html">
     <meta property="og:locale" content="en_KW">
@@ -304,80 +253,47 @@
 
             
         }
+    .info { padding: 32px; display: flex; flex-direction: column; align-items: flex-start; height: 100%; }
+        .info h2 { margin: 8px 0 16px; }
+        .info p { margin-bottom: 6px; }
+        .info .leasing-link { margin-top: auto; }
+        .info p:last-of-type { margin-bottom: 24px; }
     </style>
 </head>
 
 <body>
     <nav class="side-nav" aria-label="Main navigation">
         <div class="side-nav-brand">BEYOND <span>LIMIT</span></div><a href="index.html#hero">Home</a><a
-            href="index.html#about">About</a><a class="active" aria-current="page" href="portfolio.html">Portfolio</a><a
+            href="index.html#about">About</a><a class="active" aria-current="page" href="portfolio.html">Available Units</a><a
             href="limitless.html">Limitless Lab</a><a href="contact.html">Contact</a><a
             href="https://beyondlimit.sg3.quickconnect.to/#/signin" target="_blank" rel="noopener">Admin</a>
     </nav>
     <main>
         <header>
-            <div class="eyebrow">Beyond Limit / Our properties</div>
-            <h1>Spaces we <span>care for.</span></h1>
-            <p>A collection of properties under our management, each with its own character and purpose.</p>
+            <div class="eyebrow">Beyond Limit / Leasing</div>
+            <h1>Available <span>units.</span></h1>
         </header>
-        <section id="available-units" aria-labelledby="available-heading">
-            <h2 id="available-heading">Our Properties</h2>
-            <p id="empty-available" hidden>No confirmed available units at the moment. <a href="contact.html">Contact us</a> for updates.</p>
-            <div class="grid" id="available-grid">
-            <article class="property">
-                <div class="photo"><img src="assets/images/portfolio/clover-tower.jpg" alt="Clover Tower" decoding="async"></div>
-                <div class="info"><span class="num">01</span>
-                    <div class="type">Medical & commercial</div>
-                    <h2>Clover Tower</h2>
-                    <p>Jabriya</p>
-                    <p class="availability" data-availability="Clover Tower">Availability on request</p>
-                </div>
-            </article>
-            <article class="property">
-                <div class="photo"><img src="assets/images/portfolio/al-jabriya-41.jpg" alt="Al Jabriya 41" decoding="async" loading="lazy"></div>
-                <div class="info"><span class="num">02</span>
-                    <div class="type">Residential property</div>
-                    <h2>Al Jabriya 41</h2>
-                    <p>Jabriya</p>
-                    <p class="availability" data-availability="Al Jabriya 41">Availability on request</p>
-                </div>
-            </article>
-            <article class="property">
-                <div class="photo"><img src="assets/images/portfolio/al-rai-1.jpg" alt="Al Rai 1" decoding="async" loading="lazy"></div>
-                <div class="info"><span class="num">03</span>
-                    <div class="type">Commercial property</div>
-                    <h2>Al Rai 1</h2>
-                    <p>Al Rai</p>
-                    <p class="availability" data-availability="Al Rai 1">Availability on request</p>
-                </div>
-            </article>
-            <article class="property">
-                <div class="photo"><img src="assets/images/portfolio/hawalli-9.jpg" alt="Hawalli 9" decoding="async" loading="lazy"></div>
-                <div class="info"><span class="num">04</span>
-                    <div class="type">Residential property</div>
-                    <h2>Hawalli 9</h2>
-                    <p>Hawalli</p>
-                    <p class="availability" data-availability="Hawalli 9">Availability on request</p>
-                </div>
-            </article>
-            <article class="property">
-                <div class="photo"><img src="assets/images/portfolio/al-jabriya-157.jpg" alt="Al Jabriya 157" decoding="async" loading="lazy"></div>
-                <div class="info"><span class="num">05</span>
-                    <div class="type">Residential property</div>
-                    <h2>Al Jabriya 157</h2>
-                    <p>Jabriya</p>
-                    <p class="availability" data-availability="Al Jabriya 157">Availability on request</p>
-                </div>
-            </article>
-            <article class="property">
-                <div class="photo"><img src="assets/images/portfolio/al-jabriya-159.jpg" alt="Al Jabriya 159" decoding="async" loading="lazy"></div>
-                <div class="info"><span class="num">06</span>
-                    <div class="type">Residential property</div>
-                    <h2>Al Jabriya 159</h2>
-                    <p>Jabriya</p>
-                    <p class="availability" data-availability="Al Jabriya 159">Availability on request</p>
-                </div>
-            </article>
+        <section id="available-units" aria-label="Available units">
+            <div class="grid">
+                <article class="property">
+                    <div class="info">
+                        <div class="type">Medical</div>
+                        <h2>Clinic Space</h2>
+                        <p>Flexible layouts</p>
+                        <p>Area on inquiry</p>
+                        <a class="leasing-link" href="contact.html">Inquire</a>
+                    </div>
+                </article>
+                <article class="property">
+                    <div class="info">
+                        <div class="type">Residential</div>
+                        <h2>Apartment</h2>
+                        <p>Approx. 400 m²</p>
+                        <p>3 bedrooms · 3 bathrooms</p>
+                        <p>1 kitchen · 1 living area</p>
+                        <a class="leasing-link" href="contact.html">Inquire</a>
+                    </div>
+                </article>
             </div>
         </section>
         <footer>
